@@ -33,22 +33,22 @@ const Footer = () => {
           <ul className="footer-links">
             {" "}
             <li>
-              <a href="#" className="hover-underline">
+              <a href="#features" className="hover-underline">
                 Features
               </a>
             </li>{" "}
             <li>
-              <a href="#" className="hover-underline">
-                Pricing
+              <a href="#benefits" className="hover-underline">
+                Benefits
               </a>
             </li>{" "}
             <li>
-              <a href="#" className="hover-underline">
+              <a href="#feature-sales-analysis" className="hover-underline">
                 Demo
               </a>
             </li>{" "}
             <li>
-              <a href="#" className="hover-underline">
+              <a href="/login" className="hover-underline">
                 Dashboard
               </a>
             </li>{" "}
@@ -61,23 +61,23 @@ const Footer = () => {
           <ul className="footer-links">
             {" "}
             <li>
-              <a href="#" className="hover-underline">
+              <a href="#features" className="hover-underline">
                 About
               </a>
             </li>{" "}
             <li>
-              <a href="#" className="hover-underline">
+              <a href="#contact" className="hover-underline">
                 Contact
               </a>
             </li>{" "}
             <li>
-              <a href="#" className="hover-underline">
-                Careers
+              <a href="/signup" className="hover-underline">
+                Get Started
               </a>
             </li>{" "}
             <li>
-              <a href="#" className="hover-underline">
-                Privacy Policy
+              <a href="/login" className="hover-underline">
+                Login
               </a>
             </li>{" "}
           </ul>{" "}

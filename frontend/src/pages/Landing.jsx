@@ -89,6 +89,16 @@ function Landing({ toggleTheme, theme }) {
 
   /* ===== TYPING LOGIC ===== */
   const [typedText, setTypedText] = useState("");
+  const [contactForm, setContactForm] = useState({ name: "", email: "", message: "" });
+  const [contactSent, setContactSent] = useState(false);
+
+  const handleContactSubmit = (e) => {
+    e.preventDefault();
+    if (!contactForm.name.trim() || !contactForm.email.trim() || !contactForm.message.trim()) return;
+    setContactSent(true);
+    setContactForm({ name: "", email: "", message: "" });
+    setTimeout(() => setContactSent(false), 5000);
+  };
 
   useEffect(() => {
     let index = 0;
@@ -440,11 +450,33 @@ function Landing({ toggleTheme, theme }) {
         </p>
 
         <div className="modern-contact-card">
-          <form className="contact-form">
-            <input type="text" placeholder="Your Name" />
-            <input type="email" placeholder="Your Email" />
-            <textarea placeholder="Your Message"></textarea>
+          <form className="contact-form" onSubmit={handleContactSubmit}>
+            <input
+              type="text"
+              placeholder="Your Name"
+              value={contactForm.name}
+              onChange={(e) => setContactForm((p) => ({ ...p, name: e.target.value }))}
+              required
+            />
+            <input
+              type="email"
+              placeholder="Your Email"
+              value={contactForm.email}
+              onChange={(e) => setContactForm((p) => ({ ...p, email: e.target.value }))}
+              required
+            />
+            <textarea
+              placeholder="Your Message"
+              value={contactForm.message}
+              onChange={(e) => setContactForm((p) => ({ ...p, message: e.target.value }))}
+              required
+            ></textarea>
             <button type="submit">Send Message</button>
+            {contactSent && (
+              <p className="note" style={{ marginTop: 10, color: "#10B981", fontWeight: 600 }}>
+                Message received! Our team will reach out shortly.
+              </p>
+            )}
           </form>
         </div>
       </section>
